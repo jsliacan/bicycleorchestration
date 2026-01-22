@@ -1,0 +1,27 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: lidar-prepare
+spec:
+  steps:
+    - name: prepare-workspace
+      image: fedora
+      script: |
+        #!/bin/bash
+        sudo dnf group install -y c-development development-tools
+        sudo dnf install -y git uv python3-devel cairo-devel 
+        # sudo dnf install -y git uv python3-devel cairo-devel
+        git clone --depth 1 "https://github.com/bicycledata/bicycledigest.git" 
+        cd bicycledigest
+        ls -al 
+        uv python install >=3.12
+        uv python update-shell # to use installed python executables
+        echo "sourcing shell config"
+        source /root/.bashrc
+        echo "Get gcc --version"
+        gcc --version 
+        # sudo dnf install -y gcc 
+        echo "install python dependencies"
+        uv sync --all-groups
+      
+

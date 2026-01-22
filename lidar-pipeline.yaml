@@ -1,0 +1,25 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: lidar-pipeline
+spec:
+  params:
+  - name: username
+    type: string
+  tasks:
+    - name: lidar-prepare
+      taskRef:
+        name: lidar-prepare
+    - name: lidar-process
+      runAfter:
+        - lidar-prepare
+      taskRef:
+        name: lidar-process
+      params:
+      - name: username
+        value: $(params.username)
+    - name: lidar-cleanup
+      runAfter:
+        - lidar-process
+      taskRef:
+        name: lidar-cleanup

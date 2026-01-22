@@ -1,0 +1,12 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: lidar-cleanup
+spec:
+  steps:
+    - name: cleanup
+      image: fedora
+      script: |
+        #!/bin/bash
+        rm -rf bicycledigest
+        echo "Cleanup finished!"

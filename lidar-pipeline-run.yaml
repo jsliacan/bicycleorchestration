@@ -1,0 +1,10 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: lidar-pipeline-run-
+spec:
+  pipelineRef:
+    name: lidar-pipeline
+  params:
+  - name: username
+    value: "Tekton"
